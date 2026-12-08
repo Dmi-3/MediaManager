@@ -485,7 +485,7 @@ class TvService(BaseMediaService[Show, Show]):
         if torrent is None:
             return {"found": False, "status": "unknown"}
         live_status = self.torrent_service.get_torrent_status(torrent)
-        return {"found": True, "status": live_status.name}
+        return {"found": True, "status": live_status.status.name}
 
     def download_direct_torrent(
         self,
